@@ -2,6 +2,8 @@ const express = require("express");
 const cors = require("cors");
 const multer = require("multer");
 const Joi = require("joi");
+const mongoose = require("mongoose");
+require("dotenv").config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -19,6 +21,27 @@ const storage = multer.diskStorage({
 });
 
 const upload = multer({ storage: storage });
+
+mongoose
+    .connect(process.env.MONGODB_URI)
+    .then(() => {
+        console.log("connected to mongodb");
+    })
+    .catch((error) => {
+        console.log("couldn't connect to mongodb", error);
+    });
+
+const assetSchema = new mongoose.Schema({
+    name: String,
+    img_name: String,
+    category: String,
+    risk: String,
+    typical_return: String,
+    liquidity: String,
+    description: String
+});
+
+const Asset = mongoose.model("Asset", assetSchema);
 
 let assets = [
     {
