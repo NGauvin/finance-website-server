@@ -145,6 +145,10 @@ code {
     font-size: 0.92rem;
 }
 
+.request p:last-child {
+    margin-bottom: 0;
+}
+
 .btn {
     display: inline-block;
     background-color: var(--gold);

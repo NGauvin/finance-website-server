@@ -27,8 +27,16 @@
                         <span class="method">GET</span>
                         <code>/api/assets</code>
                     </div>
-                    <p>Returns all 8 alternative asset classes. Each one has an id, name, image name, category, risk level, typical return, liquidity, and description.</p>
+                    <p>Returns every alternative asset class saved in the MongoDB database. Each one has an id, name, image name, category, risk level, typical return, liquidity, and description.</p>
                     <a href="api/assets" class="btn">View All Asset Classes</a>
+                </section>
+
+                <section class="request">
+                    <div class="request-top">
+                        <span class="method">GET</span>
+                        <code>/api/assets/{id}</code>
+                    </div>
+                    <p>Returns one asset class, using the _id from the list above. If no asset class has that id, the server sends back a 404 error.</p>
                 </section>
 
                 <section class="request">

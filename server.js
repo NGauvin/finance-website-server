@@ -126,11 +126,23 @@ let assets = [
     }
 ];
 
-app.get("/api/assets", (req, res) => {
+app.get("/api/assets", async (req, res) => {
+    const assets = await Asset.find();
     res.send(assets);
 });
 
-app.post("/api/assets", upload.single("img"), (req, res) => {
+app.get("/api/assets/:id", async (req, res) => {
+    const asset = await Asset.findById(req.params.id);
+
+    if (!asset) {
+        res.status(404).send("The asset class with that id was not found");
+        return;
+    }
+
+    res.send(asset);
+});
+
+app.post("/api/assets", upload.single("img"), async (req, res) => {
     const result = validateAsset(req.body);
 
     if (result.error) {
@@ -144,16 +156,7 @@ app.post("/api/assets", upload.single("img"), (req, res) => {
         return;
     }
 
-    //new id is one more than the biggest id in the list
-    let newId = 1;
-    assets.forEach((asset) => {
-        if (asset._id >= newId) {
-            newId = asset._id + 1;
-        }
-    });
-
-    const asset = {
-        _id: newId,
+    const asset = new Asset({
         name: req.body.name,
         img_name: req.file.filename,
         category: req.body.category,
@@ -161,11 +164,11 @@ app.post("/api/assets", upload.single("img"), (req, res) => {
         typical_return: req.body.typical_return,
         liquidity: req.body.liquidity,
         description: req.body.description
-    };
+    });
 
-    assets.push(asset);
+    const newAsset = await asset.save();
 
-    res.status(200).send(asset);
+    res.status(200).send(newAsset);
 });
 
 app.put("/api/assets/:id", upload.single("img"), (req, res) => {
